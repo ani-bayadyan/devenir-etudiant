@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>StudyFlow | Exam Countdown & Planner</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="planner.js" defer></script>
+    <script src="timer.js" defer></script>
+</head>
+
+<body>
+
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="#top">StudyFlow</a>
+
+            <nav class="main-nav">
+                <a href="#exams">My exams</a>
+                <a href="#tiner">Study timer</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="page-container" id="top">
+
+        <section class="welcome-section">
+            <p class="eyebrow">YOUR PERSONAL STUDY SPACE</p>
+            <h1>Make every study session count.</h1>
+            <p>
+                Keep your exams organized, see how much time
+                you have left, and focus on one task at a time.
+            </p>
+        </section>
+
+        <div class="content-grid">
+
+            
+            <section class="panel exam-panel" id="exams">
+
+                <h2>Upcoming exams</h2>
+
+                <form id="exam-form">
+
+                    <div class="form-field">
+                        <label for="exam-subject">Subject name</label>
+                        <input
+                            type="text"
+                            id="exam-subject"
+                            placeholder="e.g. Mathematics"
+                            maxlength="60"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-field">
+                        <label for="exam-date">Exam date</label>
+                        <input
+                            type="date"
+                            id="exam-date"
+                            required
+                        >
+                    </div>
+
+                    <button type="submit" class="button button-primary">
+                        + Add exam
+                    </button>
+
+                </form>
+
+                <p id="exam-feedback" role="status"></p>
+
+                <h3>Your exam list</h3>
+
+                <ul id="exam-list">
+                    <li class="empty-state">
+                        No exams added yet.
+                    </li>
+                </ul>
+
+            </section>
+
+            
+            <section class="panel timer-panel" id="timer">
+
+                <h2>Study timer</h2>
+
+                <div class="timer-card" id="timer-card">
+
+                    <p class="timer-label">TIME TO FOCUS</p>
+
+                    <div id="timer-display" role="timer">
+                        25:00
+                    </div>
+
+                    <p id="timer-status" role="status">
+                        Ready when you are.
+                    </p>
+
+                    <div class="form-field">
+                        <label for="timer-minutes">
+                            Study duration (minutes)
+                        </label>
+
+                        <input
+                            type="number"
+                            id="timer-minutes"
+                            min="1"
+                            max="180"
+                            value="25"
+                        >
+                    </div>
+
+                    <div class="timer-buttons">
+
+                        <button
+                            type="button"
+                            id="start-btn"
+                            class="button button-primary">
+                            Start
+                        </button>
+
+                        <button
+                            type="button"
+                            id="pause_btn"
+                            class="button button-secondary"
+                            disabled>
+                            Pause
+                        </button>
