@@ -117,7 +117,7 @@
         examList.replaceChildren();
 
         const sortedExams = [...exams].sort((first, second) => {
-            return second.date.localeCompare(first.date)
+            return first.date.localeCompare(second.date)
                 || first.subject.localeCompare(second.subject);
         });
 
@@ -154,7 +154,15 @@
             if (daysLeft === 0) countdown.classList.add("is-today");
             if (daysLeft !== null && daysLeft < 0) countdown.classList.add("is-past");
 
-            item.append(examMain, countdown);
+             const deleteButton = document.createElement("button");
+            deleteButton.type = "button";
+            deleteButton.className = "delete-exam-button";
+            deleteButton.dataset.examId = exam.id;
+            deleteButton.setAttribute("aria-label", `Delete ${exam.subject} exam`);
+            deleteButton.title = "Delete exam";
+            deleteButton.textContent = "×";
+
+            item.append(examMain, countdown,delateButton);
             examList.appendChild(item);
         });
     }
