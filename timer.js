@@ -54,7 +54,7 @@
 
     function updateButtons() {
         startButton.disabled = isRunning;
-        pauseButton.disabled = isRunning;
+        pauseButton.disabled = !isRunning;
         minutesInput.disabled = isRunning;
     }
 
@@ -77,7 +77,7 @@
 
     function tick() {
         if (remainingSeconds > 0) {
-            remainingSeconds -= 2;
+            remainingSeconds -= 1;
             renderTime();
         }
 
