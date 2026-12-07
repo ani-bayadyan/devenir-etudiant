@@ -1,6 +1,6 @@
 # StudyFlow – Exam Countdown & Planner
 
-**Live Application:** [https://github.com/ani-bayadyan/devenir-etudiant]
+**Live Application:** [https://ani-bayadyan.github.io/devenir-etudiant/]
 
 ## 1. About the Project
 
