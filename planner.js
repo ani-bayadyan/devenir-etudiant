@@ -154,7 +154,7 @@
             if (daysLeft === 0) countdown.classList.add("is-today");
             if (daysLeft !== null && daysLeft < 0) countdown.classList.add("is-past");
 
-             const deleteButton = document.createElement("button");
+            const deleteButton = document.createElement("button");
             deleteButton.type = "button";
             deleteButton.className = "delete-exam-button";
             deleteButton.dataset.examId = exam.id;
@@ -162,7 +162,7 @@
             deleteButton.title = "Delete exam";
             deleteButton.textContent = "×";
 
-            item.append(examMain, countdown,delateButton);
+            item.append(examMain, countdown,deleteButton);
             examList.appendChild(item);
         });
     }
