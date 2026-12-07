@@ -162,7 +162,7 @@
             deleteButton.title = "Delete exam";
             deleteButton.textContent = "×";
 
-            item.append(examMain, countdown,deleteButton);
+            item.append(examMain, countdown, deleteButton);
             examList.appendChild(item);
         });
     }
