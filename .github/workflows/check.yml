@@ -1,0 +1,87 @@
+name: StudyFlow CI Checks
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Get repository code
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 26
+
+      - name: Check required files
+        run: |
+          for file in index.html style.css planner.js timer.js README.md TESTING.md AI_USAGE.md .gitignore; do
+            if [ ! -f "$file" ]; then
+              echo "Missing file: $file"
+              exit 1
+            fi
+          done
+
+          echo "All required files exist!"
+
+      - name: Check JavaScript syntax
+        run: |
+          node --check planner.js
+          node --check timer.js
+
+          echo "JavaScript syntax is correct!"
+
+      - name: Check HTML references
+        run: |
+          grep -q 'href="style.css"' index.html || {
+            echo "CSS file reference is missing"
+            exit 1
+          }
+
+          grep -q 'src="planner.js"' index.html || {
+            echo "Planner JavaScript reference is missing"
+            exit 1
+          }
+
+          grep -q 'src="timer.js"' index.html || {
+            echo "Timer JavaScript reference is missing"
+            exit 1
+          }
+
+          echo "HTML references are correct!"
+
+      - name: Check required HTML elements
+        run: |
+          for id in exam-form exam-subject exam-date exam-list exam-feedback timer-card timer-display timer-status timer-minutes start-btn pause-btn reset-btn; do
+            grep -q "id=\"$id\"" index.html || {
+              echo "Missing HTML element: $id"
+              exit 1
+            }
+          done
+
+          echo "All required HTML elements exist!"
+
+      - name: Check Markdown files
+        run: |
+          for file in README.md TESTING.md AI_USAGE.md; do
+            grep -q '^# ' "$file" || {
+              echo "$file is missing its title"
+              exit 1
+            }
+          done
+
+          echo "Documentation titles are correct!"
+
+      - name: Check secret protection
+        run: |
+          git check-ignore -q .env || {
+            echo ".env is not ignored by Git"
+            exit 1
+          }
+
+          echo ".env is correctly ignored!"
