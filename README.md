@@ -53,7 +53,11 @@ Our team consists of four members:
 ## 5. Project Structure
 
 ```text
-exam-countdown-planner/
+devenir-etudiant/
+│
+├── .github/
+│   └── workflows/
+│       └── check.yml
 │
 ├── index.html
 ├── style.css
@@ -62,7 +66,8 @@ exam-countdown-planner/
 │
 ├── README.md
 ├── TESTING.md
-└── AI_USAGE.md
+├── AI_USAGE.md
+└── .gitignore
 ```
 
 ## 6. How to Run the Application Locally
@@ -72,12 +77,15 @@ You do not need to install any additional frameworks or libraries.
 1. Clone the repository from GitHub:
 
 ```bash
-git https://github.com/ani-bayadyan/devenir-etudiant
+git clone https://github.com/ani-bayadyan/devenir-etudiant.git
 ```
 
-2. Open the downloaded project folder in Visual Studio Code.
+2. Open the downloaded project folder: 
+```bash
+cd devenir-etudiant
+```
 
-3. Make sure all four main files are in the same folder.
+3. Open the folder in Visual Studio Code.
 
 4. Open `index.html` in your browser.
 
